@@ -1,6 +1,6 @@
 # Cybersecurity project
 
-This project is a small website with sign-in (React, Express, SQLite) with an admin page. It has five flaws from the OWASP Top 10 2021 list: Broken Access Control, Cryptographic Failures, Injection, Identification and Authentication Failures, and Security Logging and Monitoring Failures. 
+This project is a small website with sign-in (React, Express, SQLite) with an admin page. It has seven flaws from the OWASP Top 10 2021 list: Broken Access Control, Cryptographic Failures, Injection, Identification and Authentication Failures, and Security Logging and Monitoring Failures, Security Misconfiguration, and Vulnerable and Outdated Components. 
 
 ## Install guide
 
@@ -37,3 +37,10 @@ This is required after applying the Flaw 2 fix.
 ## Applying the fixes
 
 Each flaw is marked `FLAW n` in `server.js`, with its fix commented out below it. To apply a fix, uncomment it, comment out the line it replaces, stop the backend (Ctrl+C) and run `npm run server` again.
+Flaw 7's fix is in package.json instead: change "express": "4.17.1" to "express": "^5.3.0", then run npm install again.
+
+Checking flaws 6 and 7
+
+Flaw 6: curl -X POST http://localhost:3001/api/login -H 'Content-Type: application/json' -d '{bad json'
+
+Flaw 7: npm audit (run before and after changing the express version)
