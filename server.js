@@ -121,6 +121,14 @@ app.post('/api/notes', requireLogin, (req, res) => {
   res.status(201).json({ ok: true })
 })
 
+// FLAW 6 (A05:2021 Security misconfiguration)
+app.use((err, req, res, next) => {
+  res.status(500).send(err.stack)
+  // FIX: log the details on the server, don't send anything sensitive to the client:
+  // console.error(err)
+  // res.status(500).json({ error: 'Server error.' })
+})
+
 app.listen(3001, () => {
   console.log('Backend running at http://localhost:3001')
 })
